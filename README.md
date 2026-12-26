@@ -19,6 +19,14 @@ ZeroField is an open-source production workspace for AI films, built on ComfyUI 
 2. **Watch the episode the studio exported**: [`samples/updraft/updraft_film.mp4`](samples/updraft/updraft_film.mp4), ten shots of the Updraft production, each generated, reviewed and adopted in ZeroField ([samples](samples/README.md)).
 3. **Open the studio**: the [read-only live demo](https://fagem-zerofield-studio.hf.space/projects/zerofield-showcase/) needs no install; [without a GPU](#try-it-without-a-gpu) it runs locally for browsing; [Run locally](#run-locally) connects it to your ComfyUI. All three open the Updraft production with its cast, sets, props, shots and takes.
 
+### Two edits to the same shot
+
+A writer changes a line of dialogue while the director reviews a camera move suggested by the crew. The director can still accept the move. Both edits survive.
+
+An earlier version rejected the whole proposal whenever the page changed. Now ZeroField checks the cells the proposal would write. If someone has already changed one of them, the director sees the original, the proposed edit and the current value before anything is written. A deleted row stays deleted.
+
+[Design change](https://github.com/fagemx/ZeroField/commit/4ad9aa2ad9f9f3202a4b081f808600e0764a22c7) · [Conflict tests](https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_table_proposals.py#L72-L92) · [Walkthrough in Traditional Chinese](https://fagemx.github.io/cases/zerofield/#merge)
+
 ### Updraft: two films
 
 *Updraft* is an original short: a trainee pilot's burner dies over a red canyon at sunrise. It comes in two forms.
